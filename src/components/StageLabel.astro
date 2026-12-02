@@ -1,5 +1,5 @@
 ---
-import { STAGE_CLASS, type Stage } from '../lib/stages';
+import { STAGE_CLASS, STAGE_TAG_BG, type Stage } from '../lib/stages';
 
 interface Props {
   stage: Stage;
@@ -8,4 +8,4 @@ interface Props {
 const { stage } = Astro.props;
 ---
 
-<span class={`rounded-full bg-rule px-2.5 py-0.5 text-xs lowercase text-ink ${STAGE_CLASS[stage]}`}>{stage}</span>
+<span class={`rounded-full px-2.5 py-0.5 text-xs lowercase text-ink ${STAGE_TAG_BG[stage]} ${STAGE_CLASS[stage]}`}>{stage}</span>
