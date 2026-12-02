@@ -22,3 +22,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Obsidian (src/content/blog is opened as a vault)
+.obsidian/
+.trash/
