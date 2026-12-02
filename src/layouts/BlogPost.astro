@@ -1,14 +1,17 @@
 ---
 import Base from './Base.astro';
 import TOC from '../components/TOC.tsx';
+import StageLabel from '../components/StageLabel.astro';
+import type { Stage } from '../lib/stages';
 
 interface Props {
   title: string;
   date: string;
   description: string;
+  stage: Stage;
 }
 
-const { title, date, description } = Astro.props;
+const { title, date, description, stage } = Astro.props;
 ---
 
 <Base title={`${title} — Carlyle Lumanlan`} description={description} ogType="article">
@@ -24,7 +27,10 @@ const { title, date, description } = Astro.props;
     <article class="max-w-2xl mx-auto">
       <!-- Header -->
       <header class="mb-10">
-        <div class="font-mono text-xs text-muted mb-3">{date}</div>
+        <div class="flex items-baseline gap-3 mb-3">
+          <span class="font-mono text-xs text-muted">{date}</span>
+          <StageLabel stage={stage} />
+        </div>
         <h1 class="text-3xl font-bold text-ink mb-3 leading-snug">
           {title}
         </h1>

@@ -1,0 +1,11 @@
+---
+import { STAGE_CLASS, type Stage } from '../lib/stages';
+
+interface Props {
+  stage: Stage;
+}
+
+const { stage } = Astro.props;
+---
+
+<span class={`text-sm lowercase ${STAGE_CLASS[stage]}`}>{stage}</span>

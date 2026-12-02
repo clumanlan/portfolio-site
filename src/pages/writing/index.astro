@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import StageLabel from '../../components/StageLabel.astro';
 
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 const posts = allPosts
@@ -10,6 +11,7 @@ const posts = allPosts
     title: p.data.title,
     date: p.data.date,
     description: p.data.description,
+    stage: p.data.stage,
   }));
 ---
 
@@ -22,9 +24,12 @@ const posts = allPosts
   <!-- Post list -->
   <ul class="space-y-8">
     {posts.map((post) => (
-      <li class="border-t border-rule pt-6">
+      <li class="border-t border-rule pt-6" data-stage={post.stage}>
         <a href={`/writing/${post.slug}`} class="group block no-underline">
-          <div class="font-mono text-xs text-muted mb-1">{post.date}</div>
+          <div class="flex items-baseline gap-3 mb-1">
+            <span class="font-mono text-xs text-muted">{post.date}</span>
+            <StageLabel stage={post.stage} />
+          </div>
           <h2 class="font-bold text-ink mb-1">
             {post.title}
           </h2>
