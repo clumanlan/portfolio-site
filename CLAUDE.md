@@ -27,15 +27,16 @@ Follows the `dataviz-portfolio-style` skill — editorial system built around ch
 - **Headline fonts**: plain bold Inter is the default for all headers. Nav name uses Sue Ellen Francisco (uppercase via CSS `text-transform`, not literal caps — avoids screen readers spelling it out) — **this typeface is outside the skill's defined set (Inter/Space Mono/Permanent Marker/Kalam), added by explicit user request.** Kalam and Permanent Marker are loaded but currently unused.
 - **Links**: ink text, rule-colored underline (darkens to ink on hover); no separate accent color
 - **Mode**: Light only
-- **Nav**: name (Sue Ellen Francisco, uppercase, plain link, no underline) top left; Projects + Blog top right; GitHub + LinkedIn in footer
+- **Nav**: name (Sue Ellen Francisco, uppercase, plain link, no underline) top left; Projects + Writing top right; GitHub + LinkedIn in footer
 - **No dark mode, no logo**; structure via hairline rules and spacing, not boxes/cards — see skill for the no-boxing rule
 
 ## Site structure
 
 ```
 /                  → project card only (name lives in nav, no hero)
-/blog              → post list (date, title, description) — no tags, no filtering
-/blog/[slug]       → MDX post, sticky TOC left, narrow text column, D3 breaks to full width
+/writing           → post list (date, stage, title, description), filterable by stage. No tags.
+/writing/[slug]    → MDX post, sticky TOC left, narrow text column, D3 breaks to full width
+/blog, /blog/[slug] → redirect to /writing (configured in astro.config.mjs)
 ```
 
 No /about page. No /projects page. Everything lives on the homepage.
@@ -54,8 +55,13 @@ Frontmatter schema:
 title: string
 date: string          // ISO format: "2025-06-01"
 description: string   // 1-2 sentences, shown in post list
+stage: "idea" | "working" | "settled"  // defaults to "working"
 draft: boolean        // true = excluded from build
 ```
+
+The section is labeled "Writing" on the site, but the collection and folder stay `blog` (keeps the `@blog` alias stable).
+
+Stage labels are text only, no icons. Weight rises with the stage (idea 400, working 600, settled 800), each in its own palette color: olive, petrol-teal, vangogh-navy. These are the three palette colors that pass 4.5:1 contrast on paper at small sizes. Shared config lives in `src/lib/stages.ts`.
 
 ### Projects — src/content/projects/
 Each project is a single `.md` file.

@@ -22,8 +22,8 @@ Personal portfolio and technical blog. Built to showcase full-stack ML engineeri
 
 ```
 /                  → hero + featured project card
-/blog              → post list, filterable by tag (client-side)
-/blog/[slug]       → MDX post with sticky TOC, narrow text column, full-width D3 breakouts
+/writing           → post list, filterable by stage (client-side)
+/writing/[slug]    → MDX post with sticky TOC, narrow text column, full-width D3 breakouts
 ```
 
 No /about page. No /projects page. Homepage is the landing and the launchpad.
@@ -36,7 +36,7 @@ No /about page. No /projects page. Homepage is the landing and the launchpad.
 | Body font | Inter | Clean, readable, universal |
 | Accent color | Dark mint `#1a7a5e` | Grounded, uncommon, pairs well with Fraunces; tag bg `#e0f5ec` |
 | Color mode | Light only | D3 visualizations render in a known context |
-| Nav | Projects + Blog right only; GitHub + LinkedIn in footer | Name lives in hero; no redundancy in nav |
+| Nav | Projects + Writing right only; GitHub + LinkedIn in footer | Name lives in hero; no redundancy in nav |
 | Homepage hero | Tagline only, no name heading | Name is in hero h1, not repeated in nav |
 | Blog post layout | Narrow text column, D3 components break to full width | Readable prose, full-canvas viz |
 | TOC | Sticky left on blog posts | Makes long D3 posts navigable |
@@ -63,7 +63,7 @@ Neither has a live demo yet. `demo` is optional in the project schema and the ca
 title: string
 date: string          // ISO: "2025-06-01"
 description: string   // 1-2 sentences for post list
-tags: string[]        // e.g. ["mlops", "data-viz", "systems"]
+stage: string         // "idea" | "working" | "settled", defaults to "working"
 draft: boolean        // excluded from production build when true
 ```
 
@@ -106,9 +106,10 @@ featured: boolean     // true = shown on homepage
 ├── public/                          ← no favicon by design (data: URI in Base.astro)
 ├── src/
 │   ├── components/
-│   │   ├── Nav.astro                ← Projects + Blog right, active in mint
+│   │   ├── Nav.astro                ← Projects + Writing right
 │   │   ├── Footer.astro             ← GitHub + LinkedIn right
 │   │   ├── ProjectCard.astro
+│   │   ├── StageLabel.astro         ← text-only stage label (weight + color)
 │   │   └── TOC.tsx                  ← sticky TOC, React island
 │   ├── content/
 │   │   ├── blog/
@@ -117,13 +118,15 @@ featured: boolean     // true = shown on homepage
 │   │   │       └── Chart.tsx        ← co-located D3 component
 │   │   └── projects/
 │   │       └── mlb-baseball.md
+│   ├── lib/
+│   │   └── stages.ts                ← stage list and label styles
 │   ├── layouts/
 │   │   ├── Base.astro               ← meta tags, OG, canonical URL
 │   │   └── BlogPost.astro           ← TOC aside, full-bleed class, prose styles
 │   ├── pages/
 │   │   ├── index.astro
-│   │   └── blog/
-│   │       ├── index.astro          ← tag filter (client-side JS)
+│   │   └── writing/
+│   │       ├── index.astro          ← stage filter (client-side JS)
 │   │       └── [slug].astro         ← loads co-located Chart via import.meta.glob
 │   └── styles/
 │       └── global.css               ← Tailwind v4 @theme, fonts, prose overrides
