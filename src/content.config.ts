@@ -5,7 +5,10 @@ const blog = defineCollection({
   loader: glob({ pattern: '**/index.{md,mdx}', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
-    date: z.string(),
+    // Obsidian writes unquoted dates (YAML parses them as Date); normalize to "YYYY-MM-DD".
+    date: z.union([z.string(), z.date()]).transform((d) =>
+      typeof d === 'string' ? d : d.toISOString().slice(0, 10)
+    ),
     description: z.string(),
     stage: z.enum(['idea', 'working', 'settled']).default('working'),
     draft: z.boolean().default(false),
