@@ -4,11 +4,12 @@ import { join } from 'path';
 const args = process.argv.slice(2);
 const slugIndex = args.indexOf('--slug');
 if (slugIndex === -1 || !args[slugIndex + 1]) {
-  console.error('Usage: npm run new-post -- --slug "my-post-title"');
+  console.error('Usage: npm run new-post -- --slug "my-post-title" [--chart]');
   process.exit(1);
 }
 
 const slug = args[slugIndex + 1].toLowerCase().replace(/\s+/g, '-');
+const withChart = args.includes('--chart');
 const today = new Date().toISOString().split('T')[0];
 const dir = join(process.cwd(), 'src/content/blog', slug);
 
@@ -19,17 +20,25 @@ if (existsSync(dir)) {
 
 mkdirSync(dir, { recursive: true });
 
-writeFileSync(
-  join(dir, 'index.mdx'),
-  `---
+const frontmatter = `---
 title: "${slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())}"
 date: "${today}"
 description: "One or two sentences describing this post."
 stage: idea
 draft: true
 ---
+`;
 
-import Chart from './Chart.tsx'
+if (!withChart) {
+  // Text-only post: plain Markdown, opens natively in Obsidian.
+  writeFileSync(join(dir, 'index.md'), `${frontmatter}
+Start writing here.
+`);
+} else {
+  // Chart post: MDX so it can import a co-located D3 component.
+  // Use the @blog alias; Astro v7's content layer can't resolve relative imports.
+  writeFileSync(join(dir, 'index.mdx'), `${frontmatter}
+import Chart from '@blog/${slug}/Chart.tsx'
 
 ## Introduction
 
@@ -42,12 +51,11 @@ More content.
 <div class="full-bleed">
   <Chart client:load />
 </div>
-`
-);
+`);
 
-writeFileSync(
-  join(dir, 'Chart.tsx'),
-  `import { useEffect, useRef } from 'react';
+  writeFileSync(
+    join(dir, 'Chart.tsx'),
+    `import { useEffect, useRef } from 'react';
 import * as d3 from 'd3';
 
 export default function Chart() {
@@ -75,8 +83,10 @@ export default function Chart() {
   return <div ref={ref} style={{ width: '100%' }} />;
 }
 `
-);
+  );
+}
 
-console.log(`Created post: src/content/blog/${slug}/`);
-console.log(`  index.mdx — edit draft: true → false when ready to publish`);
-console.log(`  Chart.tsx  — D3 component starter`);
+const file = withChart ? 'index.mdx' : 'index.md';
+console.log(`Created post: src/content/blog/${slug}/${file}`);
+console.log(`  Previews locally at /writing/${slug} (npm run dev). Set draft: false to publish.`);
+if (withChart) console.log(`  Chart.tsx: D3 component starter`);
