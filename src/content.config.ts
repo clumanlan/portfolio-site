@@ -7,6 +7,7 @@ const blog = defineCollection({
     title: z.string(),
     date: z.string(),
     description: z.string(),
+    stage: z.enum(['idea', 'working', 'settled']).default('working'),
     draft: z.boolean().default(false),
   }),
 });
