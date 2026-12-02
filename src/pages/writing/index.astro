@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import StageLabel from '../../components/StageLabel.astro';
 import { STAGES, STAGE_CLASS } from '../../lib/stages';
 
-const allPosts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 const posts = allPosts
   .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
   .map((p) => ({
@@ -13,7 +13,6 @@ const posts = allPosts
     date: p.data.date,
     description: p.data.description,
     stage: p.data.stage,
-    draft: p.data.draft,
   }));
 
 const filters = [
@@ -60,7 +59,6 @@ const filters = [
           <div class="flex items-baseline gap-3 mb-1">
             <span class="font-mono text-xs text-muted">{post.date}</span>
             <StageLabel stage={post.stage} />
-            {post.draft && <span class="text-xs text-muted">draft (local only)</span>}
           </div>
           <h2 class="font-bold text-ink mb-1">
             {post.title}

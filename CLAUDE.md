@@ -90,9 +90,9 @@ npm run new-post -- --slug "my-post-title"          # text-only: index.md
 npm run new-post -- --slug "my-post-title" --chart  # index.mdx + Chart.tsx
 ```
 
-New posts start as `stage: idea`, `draft: true`. Drafts preview locally under `npm run dev` (marked "draft (local only)") and are excluded from production builds. Set `draft: false` to publish.
+New posts start as `stage: idea` and go live as soon as they're pushed. There is deliberately no draft step: the `idea` stage is how a rough post is marked. (`draft: true` still exists in the schema to hide a post entirely, but nothing sets it by default.)
 
-Text-only posts are plain Markdown (`index.md`), so `src/content/blog/` can be opened as an Obsidian vault for drafting. `.obsidian/` and `.trash/` are gitignored. Changing `src/content.config.ts` needs a dev server restart.
+Text-only posts are plain Markdown (`index.md`) so Obsidian can open them (it can't display `.mdx`). Keep posts `.md` unless they import a component. `.obsidian/` and `.trash/` are gitignored. Changing `src/content.config.ts` needs a dev server restart.
 
 D3 components are Astro islands — always include `client:load` when importing in MDX.
 Use the `@blog` alias (not a relative path — Astro v7's content layer can't resolve those):

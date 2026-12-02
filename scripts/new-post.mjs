@@ -25,7 +25,6 @@ title: "${slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())}"
 date: "${today}"
 description: "One or two sentences describing this post."
 stage: idea
-draft: true
 ---
 `;
 
@@ -88,5 +87,5 @@ export default function Chart() {
 
 const file = withChart ? 'index.mdx' : 'index.md';
 console.log(`Created post: src/content/blog/${slug}/${file}`);
-console.log(`  Previews locally at /writing/${slug} (npm run dev). Set draft: false to publish.`);
+console.log(`  Goes live at /writing/${slug} when pushed.`);
 if (withChart) console.log(`  Chart.tsx: D3 component starter`);
