@@ -26,3 +26,6 @@ pnpm-debug.log*
 # Obsidian (src/content/blog is opened as a vault)
 .obsidian/
 .trash/
+
+# Stray app state (not part of this project)
+.lavish/

@@ -13,6 +13,9 @@ export default defineConfig({
   redirects: {
     '/blog': '/writing',
     '/blog/[slug]': '/writing/[slug]',
+    // Post renamed 2026-12-01; keep old links working.
+    '/writing/how-much-to-offload-to-ai': '/writing/speed-and-ai',
+    '/blog/how-much-to-offload-to-ai': '/writing/speed-and-ai',
   },
   integrations: [mdx(), react(), sitemap()],
 

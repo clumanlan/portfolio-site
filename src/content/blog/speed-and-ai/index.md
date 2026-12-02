@@ -1,8 +1,8 @@
 ---
-title: "How much to offload to AI?"
-date: "2026-09-15"
-description: "A working reflection on reconciling the speed of AI-assisted building with the reason I like building in the first place."
-stage: working
+title: Speed & AI
+date: 2026-09-15
+description: Trying to reconcile the speed of AI-assisted building with the reason I got into data science in the first place.
+stage: settled
 draft: false
 ---
 
@@ -24,4 +24,4 @@ That being said, if the baseline is "we use a rolling average plus our instincts
 
 I think a larger fear of mine is that the more I rely on terminal prompting and not actually writing any code, the further removed I get from actually building. I guess there's something to be said for being able to build full ML systems (multiple models, feature store, deployment, monitoring) extremely quickly. But the speed doesn't mean the models do better than a rolling average, and it doesn't mean the system isn't built from poorly referenced examples.
 
-I'll probably have to revisit this, or form some new thoughts, as I start building more complex systems. I'm at peace outsourcing work to AI that I've done a bunch of times over before. The thing that's remained consistent in my journey, though, is that I really enjoy building and learning new things. This probably means a lot more struggle and diving into the details at the sacrifice of speed. I'm at peace with that.
+I'll probably have to revisit this, or form some new thoughts, as I start building more complex systems. I'm at peace outsourcing work to AI that I've done a bunch of times over before. The thing that's remained consistent in my journey is that I really enjoy building and learning new things. This probably means a lot more struggle and diving into the details at the sacrifice of speed. I'm at peace with that.
