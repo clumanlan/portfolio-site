@@ -10,6 +10,10 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://clumanlan.com',
+  redirects: {
+    '/blog': '/writing',
+    '/blog/[slug]': '/writing/[slug]',
+  },
   integrations: [mdx(), react(), sitemap()],
 
   vite: {
