@@ -58,7 +58,7 @@ Neither has a live demo yet. `demo` is optional in the project schema and the ca
 
 ### Content collection schemas
 
-**Blog post frontmatter** (`src/content/blog/[slug]/index.mdx`):
+**Post frontmatter** (`src/content/blog/[slug]/index.md` or `index.mdx`):
 ```ts
 title: string
 date: string          // ISO: "2025-06-01"
@@ -114,7 +114,7 @@ featured: boolean     // true = shown on homepage
 │   ├── content/
 │   │   ├── blog/
 │   │   │   └── [slug]/
-│   │   │       ├── index.mdx
+│   │   │       ├── index.md(x)
 │   │   │       └── Chart.tsx        ← co-located D3 component
 │   │   └── projects/
 │   │       └── mlb-baseball.md
@@ -141,13 +141,15 @@ featured: boolean     // true = shown on homepage
 
 ### D3 blog post workflow
 
+To create a new post:
 ```bash
-npm run new-post -- --slug "my-post-title"
+npm run new-post -- --slug "my-post-title"          # text-only: index.md
+npm run new-post -- --slug "my-post-title" --chart  # index.mdx + Chart.tsx
 ```
 
-Scaffolds:
-- `src/content/blog/my-post-title/index.mdx`: frontmatter pre-filled, date set to today
-- `src/content/blog/my-post-title/Chart.tsx`: D3 component starter with ResizeObserver
+New posts start as `stage: idea`, `draft: true`. Drafts preview locally under `npm run dev` (marked "draft (local only)") and are excluded from production builds. Set `draft: false` to publish.
+
+Text-only posts are plain Markdown (`index.md`), so `src/content/blog/` can be opened as an Obsidian vault for drafting. `.obsidian/` and `.trash/` are gitignored. Changing `src/content.config.ts` needs a dev server restart.
 
 **Important**: use the `@blog` alias in MDX imports, not a relative path. Astro v7's content layer processes MDX from a virtual module URL so relative imports fail.
 

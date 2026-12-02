@@ -48,7 +48,7 @@ Config lives at `src/content.config.ts` (Astro v7 — NOT `src/content/config.ts
 
 ### Blog posts — src/content/blog/[slug]/
 Each post is a folder containing:
-- `index.mdx` — the post content
+- `index.md` (text-only) or `index.mdx` (needs components) — the post content
 - `[ComponentName].tsx` — co-located D3 component(s), imported in the MDX
 
 Frontmatter schema:
@@ -86,12 +86,13 @@ featured: boolean     // true = shown on homepage
 
 To create a new post:
 ```bash
-npm run new-post -- --slug "my-post-title"
+npm run new-post -- --slug "my-post-title"          # text-only: index.md
+npm run new-post -- --slug "my-post-title" --chart  # index.mdx + Chart.tsx
 ```
 
-This scaffolds:
-- `src/content/blog/my-post-title/index.mdx` with frontmatter pre-filled
-- `src/content/blog/my-post-title/Chart.tsx` as the D3 component starter
+New posts start as `stage: idea`, `draft: true`. Drafts preview locally under `npm run dev` (marked "draft (local only)") and are excluded from production builds. Set `draft: false` to publish.
+
+Text-only posts are plain Markdown (`index.md`), so `src/content/blog/` can be opened as an Obsidian vault for drafting. `.obsidian/` and `.trash/` are gitignored. Changing `src/content.config.ts` needs a dev server restart.
 
 D3 components are Astro islands — always include `client:load` when importing in MDX.
 Use the `@blog` alias (not a relative path — Astro v7's content layer can't resolve those):
