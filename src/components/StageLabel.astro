@@ -8,4 +8,4 @@ interface Props {
 const { stage } = Astro.props;
 ---
 
-<span class={`text-sm lowercase ${STAGE_CLASS[stage]}`}>{stage}</span>
+<span class={`rounded-full bg-rule px-2.5 py-0.5 text-xs lowercase text-ink ${STAGE_CLASS[stage]}`}>{stage}</span>

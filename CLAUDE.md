@@ -61,7 +61,7 @@ draft: boolean        // true = excluded from build
 
 The section is labeled "Writing" on the site, but the collection and folder stay `blog` (keeps the `@blog` alias stable).
 
-Stage labels are text only, no icons. Weight rises with the stage (idea 400, working 600, settled 800), each in its own palette color: olive, petrol-teal, vangogh-navy. These are the three palette colors that pass 4.5:1 contrast on paper at small sizes. Shared config lives in `src/lib/stages.ts`.
+Stage tags are text only, no icons: ink text on a small `--color-rule` chip, with weight rising by stage (idea 400, working 600, settled 800). The stage filter sits to the right of the Writing header, borderless; the selected filter gets a pastel wheat-gold highlight (`bg-wheat-gold/35`) and bold text. Gold is reserved for the selected state. Shared config lives in `src/lib/stages.ts`.
 
 ### Projects — src/content/projects/
 Each project is a single `.md` file.
