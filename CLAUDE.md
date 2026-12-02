@@ -22,6 +22,7 @@ Follows the `dataviz-portfolio-style` skill — editorial system built around ch
 
 - **Paper/ink/rule/muted**: `--color-paper #F3F4F1`, `--color-ink #1C1F24`, `--color-rule #D8DAD3`, `--color-muted #6E7168`
 - **Data palette** (chart use only): `--color-petrol-teal #2E5C57`, `--color-vangogh-navy #28304F`, `--color-wheat-gold #A9863E`, `--color-olive #5B6B3E`, `--color-terracotta #B66C53`, `--color-cloud-grey #8A97A6`
+- **UI highlight**: `--color-highlight #F2C14E`, a brighter wheat-gold for the selected stage filter (Pudding-style). **Outside the skill's palette, added by explicit user request.** Not a data color.
 - **Body font**: Inter (Google Fonts)
 - **Data font**: Space Mono — numbers, stats, dates, chart labels only, never prose
 - **Headline fonts**: plain bold Inter is the default for all headers. Nav name uses Sue Ellen Francisco (uppercase via CSS `text-transform`, not literal caps — avoids screen readers spelling it out) — **this typeface is outside the skill's defined set (Inter/Space Mono/Permanent Marker/Kalam), added by explicit user request.** Kalam and Permanent Marker are loaded but currently unused.
@@ -61,7 +62,7 @@ draft: boolean        // true = excluded from build
 
 The section is labeled "Writing" on the site, but the collection and folder stay `blog` (keeps the `@blog` alias stable).
 
-Stage tags are text only, no icons: ink text on a small `--color-rule` chip, with weight rising by stage (idea 400, working 600, settled 800). The stage filter sits to the right of the Writing header, borderless; the selected filter gets a pastel wheat-gold highlight (`bg-wheat-gold/35`) and bold text. Gold is reserved for the selected state. Shared config lives in `src/lib/stages.ts`.
+Stage labels are text only, no icons, always ink. Weight rises by stage (idea 400, working 600, settled 800) on both the post tags (small `--color-rule` chip) and the filter labels. The stage filter sits to the right of the Writing header, borderless; the selected filter gets a `--color-highlight` fill. Gold is reserved for the selected state. Shared config lives in `src/lib/stages.ts`.
 
 ### Projects — src/content/projects/
 Each project is a single `.md` file.

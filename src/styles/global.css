@@ -22,6 +22,9 @@
   --color-terracotta: #B66C53;
   --color-cloud-grey: #8A97A6;
 
+  /* UI highlight (selected filter). Brighter wheat-gold, Pudding-style; not a data color. */
+  --color-highlight: #F2C14E;
+
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
