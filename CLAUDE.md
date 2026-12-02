@@ -62,7 +62,7 @@ draft: boolean        // true = excluded from build
 
 The section is labeled "Writing" on the site, but the collection and folder stay `blog` (keeps the `@blog` alias stable).
 
-Stage labels are text only, no icons, always ink. Weight rises by stage (idea 400, working 600, settled 800) on both the post tags (small `--color-rule` chip) and the filter labels. The stage filter sits to the right of the Writing header, borderless; the selected filter gets a `--color-highlight` fill. Gold is reserved for the selected state. Shared config lives in `src/lib/stages.ts`.
+Stage labels are text only, no icons, always ink. Weight rises by stage (idea 400, working 600, settled 800) on both the post tags (small `--color-rule` chip) and the filter labels. The stage filter sits to the right of the Writing header, borderless; the selected filter gets a hand-drawn marker swipe in `--color-highlight` (SVG mask on a `::before`, sweeps in left to right; hover previews it in `--color-rule`). Gold is reserved for the selected state. Shared config lives in `src/lib/stages.ts`.
 
 ### Projects — src/content/projects/
 Each project is a single `.md` file.

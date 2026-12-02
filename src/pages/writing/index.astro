@@ -40,7 +40,7 @@ const filters = [
           type="button"
           data-filter={f.value}
           aria-pressed={f.value === 'all' ? 'true' : 'false'}
-          class="group inline-flex items-baseline gap-1.5 rounded-full px-3 py-1 text-sm lowercase text-ink cursor-pointer transition-colors hover:bg-rule/60 aria-pressed:bg-highlight aria-pressed:hover:bg-highlight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          class="marker group inline-flex items-baseline gap-1.5 px-3 py-1 text-sm lowercase text-ink cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           <span class={f.weight}>{f.value}</span>
           <span class="font-mono text-xs text-muted group-aria-pressed:text-ink">{f.count}</span>
@@ -98,3 +98,40 @@ const filters = [
     });
   });
 </script>
+
+<style>
+  /* Hand-drawn marker swipe behind the selected filter. The SVG is only a mask
+     (shape), so the color still comes from the --color-highlight token. */
+  .marker {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .marker::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 30% 2px 4% 2px;
+    background-color: var(--color-highlight);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M4 9 C18 5 34 8 50 6 C66 4 82 7 97 4 C99 12 96 22 99 33 C82 36 64 32 48 35 C32 38 16 34 2 37 C4 28 1 18 4 9 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    transform: rotate(-1.5deg) scaleX(0);
+    transform-origin: left center;
+    transition: transform 220ms ease-out;
+  }
+
+  .marker:hover::before {
+    background-color: var(--color-rule);
+    transform: rotate(-1.5deg) scaleX(1);
+  }
+
+  .marker[aria-pressed='true']::before {
+    background-color: var(--color-highlight);
+    transform: rotate(-1.5deg) scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marker::before {
+      transition: none;
+    }
+  }
+</style>
